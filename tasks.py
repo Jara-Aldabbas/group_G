@@ -168,3 +168,32 @@ def view_overdue_tasks(tasks):
 
 
 
+# ---------- User Story 8: Add a description ----------
+
+def add_description(tasks):
+    if len(tasks) == 0:
+        print("No tasks available.")
+        return
+
+    print("\n--- ADD A DESCRIPTION ---")
+
+    task_id = input_integer("Enter the task ID: ")
+
+    task = find_task_by_id(tasks, task_id)
+
+    if task is None:
+        print("Task not found!")
+        return
+
+    description = input_string("Enter the task description: ")
+
+    task["description"] = description
+
+    print("Description added successfully!")
+    print("Task:", task["name"])
+    print("Description:", task["description"])
+
+
+
+
+
