@@ -133,3 +133,38 @@ def search_task(tasks):
     else:
         print("Task found:")
         print_tasks(matches)
+
+
+
+# ---------- User Story 7: View overdue tasks ----------
+
+from datetime import date
+
+def view_overdue_tasks(tasks):
+    today = date.today()
+    found = False
+
+    print("\n--- OVERDUE TASKS ---")
+
+    for task in tasks:
+        due_date = task["due_date"]
+
+        if due_date is not None and not task["completed"]:
+
+            # Convert due_date to a date object if necessary
+            if isinstance(due_date, str):
+                due_date = date.fromisoformat(due_date)
+
+            if due_date < today:
+                print("Task:", task["name"])
+                print("Due date:", due_date)
+                print("Priority:", task["priority"])
+                print("----------------------")
+                found = True
+
+    if not found:
+        print("No overdue tasks!")
+
+
+
+
