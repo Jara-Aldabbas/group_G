@@ -194,6 +194,39 @@ def add_description(tasks):
     print("Description:", task["description"])
 
 
+# ---------- User Story 9: Export tasks ----------
+
+def export_tasks(tasks):
+    if len(tasks) == 0:
+        print("No tasks available to export.")
+        return
+
+    with open("tasks_export.txt", "w", encoding="utf-8") as file:
+
+        file.write("--- TASK LIST ---\n\n")
+
+        for task in tasks:
+            file.write("Task ID: " + str(task["id"]) + "\n")
+            file.write("Task: " + task["name"] + "\n")
+            file.write("Description: " + task["description"] + "\n")
+            
+            if task["due_date"] is None:
+                file.write("Due date: No due date\n")
+            else:
+                file.write("Due date: " + str(task["due_date"]) + "\n")
+
+            file.write("Priority: " + task["priority"] + "\n")
+            file.write("Category: " + task["category"] + "\n")
+
+            if task["completed"]:
+                file.write("Status: Completed\n")
+            else:
+                file.write("Status: Not completed\n")
+
+            file.write("----------------------\n\n")
+
+    print("Tasks exported successfully!")
+    print("File created: tasks_export.txt")
 
 
 
