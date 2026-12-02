@@ -165,3 +165,99 @@ def sort_tasks_by_priority(tasks):
         sorted_tasks = sorted(tasks, key=by_priority)
         print("Tasks sorted by priority:")
         print_tasks(sorted_tasks)       
+
+
+# ---------- User Story 7: View overdue tasks ----------
+
+from datetime import date
+
+def view_overdue_tasks(tasks):
+    today = date.today()
+    found = False
+
+    print("\n--- OVERDUE TASKS ---")
+
+    for task in tasks:
+        due_date = task["due_date"]
+
+        if due_date is not None and not task["completed"]:
+
+            # Convert due_date to a date object if necessary
+            if isinstance(due_date, str):
+                due_date = date.fromisoformat(due_date)
+
+            if due_date < today:
+                print("Task:", task["name"])
+                print("Due date:", due_date)
+                print("Priority:", task["priority"])
+                print("----------------------")
+                found = True
+
+    if not found:
+        print("No overdue tasks!")
+
+
+
+
+# ---------- User Story 8: Add a description ----------
+
+def add_description(tasks):
+    if len(tasks) == 0:
+        print("No tasks available.")
+        return
+
+    print("\n--- ADD A DESCRIPTION ---")
+
+    task_id = input_integer("Enter the task ID: ")
+
+    task = find_task_by_id(tasks, task_id)
+
+    if task is None:
+        print("Task not found!")
+        return
+
+    description = input_string("Enter the task description: ")
+
+    task["description"] = description
+
+    print("Description added successfully!")
+    print("Task:", task["name"])
+    print("Description:", task["description"])
+
+
+# ---------- User Story 9: Export tasks ----------
+
+def export_tasks(tasks):
+    if len(tasks) == 0:
+        print("No tasks available to export.")
+        return
+
+    with open("tasks_export.txt", "w", encoding="utf-8") as file:
+
+        file.write("--- TASK LIST ---\n\n")
+
+        for task in tasks:
+            file.write("Task ID: " + str(task["id"]) + "\n")
+            file.write("Task: " + task["name"] + "\n")
+            file.write("Description: " + task["description"] + "\n")
+            
+            if task["due_date"] is None:
+                file.write("Due date: No due date\n")
+            else:
+                file.write("Due date: " + str(task["due_date"]) + "\n")
+
+            file.write("Priority: " + task["priority"] + "\n")
+            file.write("Category: " + task["category"] + "\n")
+
+            if task["completed"]:
+                file.write("Status: Completed\n")
+            else:
+                file.write("Status: Not completed\n")
+
+            file.write("----------------------\n\n")
+
+    print("Tasks exported successfully!")
+    print("File created: tasks_export.txt")
+
+
+

@@ -11,6 +11,9 @@ from tasks import (
     search_task,
     filter_tasks,
     sort_tasks_by_priority,
+    view_overdue_tasks,
+    add_description,
+    export_tasks,
 )
 from storage import load_tasks, save_tasks
 
@@ -23,7 +26,10 @@ def print_menu():
     print("4. Search Task")
     print("5. Filter Tasks by Status")
     print("6. Sort Tasks by Priority")
-    print("7. Exit")
+    print("7. View Delayed Tasks")
+    print("8. Add a Description")
+    print("9. Export Tasks")
+    print("10. Exit")
 
 
 def main():
@@ -48,6 +54,13 @@ def main():
         elif choice == "6":
             sort_tasks_by_priority(tasks)
         elif choice == "7":
+            view_overdue_tasks(tasks)
+        elif choice == "8":
+            add_description(tasks)
+            save_tasks(tasks)
+        elif choice == "9":
+            export_tasks(tasks)
+        elif choice == "10":
             print("Goodbye!")
             break
         else:
