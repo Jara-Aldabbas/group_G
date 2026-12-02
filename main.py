@@ -4,7 +4,7 @@
 #   tasks.py      : creating, displaying, deleting and searching tasks
 #   storage.py    : loading and saving tasks
 
-from tasks import add_task, view_tasks, delete_task, search_task, view_overdue_tasks, add_description
+from tasks import add_task, view_tasks, delete_task, search_task, view_overdue_tasks, add_description, export_tasks
 from storage import load_tasks, save_tasks
 
 
@@ -16,6 +16,7 @@ def print_menu():
     print("4. Search Task")
     print("7. View Delayed Tasks")
     print("8. Add a Description")
+    print("9. Export Tasks")
     print("5. Exit")
 
 
@@ -40,6 +41,8 @@ def main():
             view_overdue_tasks(tasks)
         elif choice == "8":
             add_description(tasks)
+        elif choice == "9":
+            export_tasks(tasks)
         elif choice == "5":
             print("Goodbye!")
             break
