@@ -57,3 +57,18 @@ def input_category(prompt, categories):
         if choice in categories:
             return categories[choice]
         print("Invalid category. Try again.")
+
+        
+def input_status():
+    while True:
+        print("1. Pending")
+        print("2. Completed")
+
+        choice = input("Choose a status: ").strip()
+
+        if choice == "1":
+            return False
+        elif choice == "2":
+            return True
+        else:
+            print("Invalid choice. Try again.")

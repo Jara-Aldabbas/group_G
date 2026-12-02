@@ -4,7 +4,14 @@
 #   tasks.py      : creating, displaying, deleting and searching tasks
 #   storage.py    : loading and saving tasks
 
-from tasks import add_task, view_tasks, delete_task, search_task
+from tasks import (
+    add_task,
+    view_tasks,
+    delete_task,
+    search_task,
+    filter_tasks,
+    sort_tasks_by_priority,
+)
 from storage import load_tasks, save_tasks
 
 
@@ -14,7 +21,9 @@ def print_menu():
     print("2. View Tasks")
     print("3. Delete Task")
     print("4. Search Task")
-    print("5. Exit")
+    print("5. Filter Tasks by Status")
+    print("6. Sort Tasks by Priority")
+    print("7. Exit")
 
 
 def main():
@@ -35,6 +44,10 @@ def main():
         elif choice == "4":
             search_task(tasks)
         elif choice == "5":
+            filter_tasks(tasks)
+        elif choice == "6":
+            sort_tasks_by_priority(tasks)
+        elif choice == "7":
             print("Goodbye!")
             break
         else:

@@ -9,6 +9,7 @@ from user_input import (
     input_date,
     input_priority,
     input_category,
+    input_status,
 )
 
 # Read-only settings (single point of truth). They are never changed by the program.
@@ -133,3 +134,34 @@ def search_task(tasks):
     else:
         print("Task found:")
         print_tasks(matches)
+
+# ---------- User Story 11: Filter tasks by status ----------
+
+def filter_tasks(tasks):
+    status = input_status()
+    filtered_tasks = []
+
+    for task in tasks:
+        if task["completed"] == status:
+            filtered_tasks.append(task)
+
+    if len(filtered_tasks) == 0:
+        print("No matching tasks found.")
+    else:
+        print("Filtered tasks:")
+        print_tasks(filtered_tasks) 
+
+
+# ---------- User Story 12: Sort tasks by priority ----------
+
+def by_priority(task):
+    return PRIORITIES[task["priority"]]
+
+
+def sort_tasks_by_priority(tasks):
+    if len(tasks) == 0:
+        print("No tasks available.")
+    else:
+        sorted_tasks = sorted(tasks, key=by_priority)
+        print("Tasks sorted by priority:")
+        print_tasks(sorted_tasks)       
