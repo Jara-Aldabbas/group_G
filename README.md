@@ -258,53 +258,27 @@ The application should be simple and easy to use.
 
 2. Data Validation
 
-The application validates user input to ensure that tasks are entered and managed correctly. This prevents invalid information and improves the user experience.
+The application validates user input to ensure that tasks are entered and managed correctly. All input validation functions are implemented in the user_input.py module.
 
-The following validation checks are implemented:
+The application uses different validation functions depending on the information entered by the user.
 
-Adding a new task: When the user wants to create a task, the application asks for a task title. The title cannot be empty.
+Task name validation: The input_string() function ensures that the user enters a non-empty text value. It also removes unnecessary spaces before and after the input. If the user enters an empty value, the application displays an error message and asks again.
 
-  task_name = input("Enter task name: ").strip()
+Task ID validation: The input_integer() function ensures that the user enters a whole number when selecting a task. The find_task_by_id() function in tasks.py then checks whether the selected task ID exists. If it does not exist, the application displays a "Task not found" message.
 
-if not task_name:
-    print("⚠️ Task name cannot be empty.")
+Deadline validation: The input_date() function checks whether the entered date follows the required YYYY-MM-DD format. The user can also press Enter without entering a date, which means that the task will have no deadline.
 
-Entering a deadline: The application checks whether the entered date follows the required YYYY-MM-DD format.
+Priority validation: The input_priority() function only accepts the predefined priority levels: High, Medium, and Low. The input is automatically formatted with an initial capital letter.
 
-from datetime import datetime
+Category validation: The input_category() function allows users to select one of three available categories: School, Work, or Personal. Invalid selections are rejected, and the user is asked to try again. Tasks can also have the default category Other.
 
-try:
-    due_date = datetime.strptime(
-        input("Enter due date (YYYY-MM-DD): "),
-        "%Y-%m-%d"
-    )
-except ValueError:
-    print("⚠️ Invalid date. Please use YYYY-MM-DD.")
+Status validation: The input_status() function allows users to filter tasks by their completion status. The user can choose between Pending (1) and Completed (2).
 
-Task selection: When the user wants to edit, delete, or complete a task, the application checks whether the selected task ID exists.
+Stored data validation: The parse_task_line() function in storage.py checks the information read from tasks.txt. It validates the task ID, priority, and due date. Invalid records are skipped, and a warning message is displayed.
 
-task_id = input("Enter task ID: ")
+Main menu validation: The main.py program checks whether the user's choice corresponds to an available menu option. If the selection is invalid, the application displays an error message.
 
-if not task_id.isdigit():
-    print("⚠️ Invalid task ID.")
-elif int(task_id) not in tasks:
-    print("⚠️ Task not found.")
-
-Priority validation: The application only accepts the predefined priority levels: High, Medium, and Low.
-
-priority = input("Enter priority (High/Medium/Low): ").capitalize()
-
-if priority not in ["High", "Medium", "Low"]:
-    print("⚠️ Invalid priority.")
-
-Main menu validation: The application checks whether the user's selection corresponds to an available menu option.
-
-choice = input("Choose an option: ")
-
-if choice not in ["1", "2", "3", "4", "5", "6"]:
-    print("⚠️ Invalid choice. Please try again.")
-
-These validation checks prevent incorrect inputs, reduce errors, and ensure that users can manage their tasks correctly.
+These validation mechanisms prevent incorrect inputs, maintain data consistency, and improve the user experience by allowing users to correct their input without restarting the application.
 
 3. File Processing
 
@@ -389,25 +363,26 @@ The project repository is organized as follows:
 
 ToDoList/
 │
-├── main.py                 # Main program logic and console menu
-├── tasks.txt               # Input file containing saved tasks
-├── exported_tasks.txt      # Example of an exported task list
+├── main.py
+├── tasks.py
+├── user_input.py
+├── storage.py
 │
-├── docs/                   # Optional screenshots and documentation
+├── tasks.txt
+├── tasks_export.txt
 │
-└── README.md               # Project description and documentation
+├── docs/
+│
+└── README.md
 
-Each file has a specific purpose:
-
-main.py: Contains the main application logic, menu, and task-management functions.
-
-tasks.txt: Stores task information for later use.
-
-exported_tasks.txt: Contains a copy of the tasks exported by the user.
-
-docs/: Stores additional project documentation and screenshots.
-
-README.md: Explains the project, its features, and how to run the application.
+The responsibilities are:
+File	Responsibility
+main.py	Main menu and program execution
+tasks.py	Task creation and management
+user_input.py	Input handling and validation
+storage.py	Loading and saving task information
+tasks.txt	Persistent task storage
+tasks_export.txt	Exported task report
 
 Libraries Used
 
