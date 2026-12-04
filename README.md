@@ -215,11 +215,31 @@ Role 	Description
   **Then** the system displays high-priority tasks first, followed by medium- and low-priority tasks.
 
 Use cases:
+The To-Do List Console Application provides the following main use cases:
 
-    Show Menu (from menu.txt)
-    Create Order (choose pizzas)
-    Show Current Order and Total
-    Print Invoice (to invoice_xxx.txt)
+Show Main Menu – Display the available options to the user.
+
+Add a Task – Create a new task with a title, description, deadline, priority, and category.
+
+View All Tasks – Display all existing tasks, including their deadlines and completion status.
+
+Edit a Task – Modify the title, description, priority, or other details of an existing task.
+
+Mark a Task as Completed – Change the status of a task from Pending to Completed.
+
+Delete a Task – Remove a task that is no longer needed.
+
+Search for a Task – Find a specific task using its name.
+
+View Delayed Tasks – Display pending tasks whose deadlines have passed.
+
+Filter Tasks by Status – Display only pending or completed tasks.
+
+Sort Tasks by Priority – Organize tasks from High to Low priority.
+
+Assign Categories – Organize tasks into categories such as School, Work, or Personal.
+
+Export Tasks – Save the task list into a text file.
 
 ✅ Project Requirements
 
@@ -238,111 +258,180 @@ The application should be simple and easy to use.
 
 2. Data Validation
 
-The application validates all user input to ensure data integrity and a smooth user experience. This is implemented in main-invoice.py as follows:
+The application validates user input to ensure that tasks are entered and managed correctly. This prevents invalid information and improves the user experience.
 
-    Entering a new task: When the user wants to enter a new task to achieve, the "+" sign will be pressed and text cell will directly appear :
+The following validation checks are implemented:
 
-    task = input("new task :")
+Adding a new task: When the user wants to create a task, the application asks for a task title. The title cannot be empty.
 
-    If not, then text can not be added.
+  task_name = input("Enter task name: ").strip()
 
-    This ensures that the user knows that to enter new tasks, the "+" sign has to be pressed beforehand.
+if not task_name:
+    print("⚠️ Task name cannot be empty.")
 
-    Task selection: When the user wants to modify, delete, or mark a task as completed, the program checks whether the selected task exists:
+Entering a deadline: The application checks whether the entered date follows the required YYYY-MM-DD format.
 
-     if not quantity.isdigit() or int(quantity) < 1:
-     		print("⚠️ Invalid quantity.")
-     		continue
+from datetime import datetime
 
-    This prevents users from selecting tasks that do not exist.
+try:
+    due_date = datetime.strptime(
+        input("Enter due date (YYYY-MM-DD): "),
+        "%Y-%m-%d"
+    )
+except ValueError:
+    print("⚠️ Invalid date. Please use YYYY-MM-DD.")
 
-    Menu file validation: The application checks whether the user's choice corresponds to an available option.
+Task selection: When the user wants to edit, delete, or complete a task, the application checks whether the selected task ID exists.
 
-     try:
-     		menu.append({"name": name, "size": size, "price": float(price)})
-     except ValueError:
-     		print(f"⚠️ Skipping invalid line: {line.strip()}")
+task_id = input("Enter task ID: ")
 
-    Main menu options: The main menu checks for valid options and handles invalid choices gracefully:
+if not task_id.isdigit():
+    print("⚠️ Invalid task ID.")
+elif int(task_id) not in tasks:
+    print("⚠️ Task not found.")
 
-     else:
-     		print("⚠️ Invalid choice.")
+Priority validation: The application only accepts the predefined priority levels: High, Medium, and Low.
 
-These validation checks prevent errors and guide users towards entering correct information. They also make the application easier and safer to use.
+priority = input("Enter priority (High/Medium/Low): ").capitalize()
+
+if priority not in ["High", "Medium", "Low"]:
+    print("⚠️ Invalid priority.")
+
+Main menu validation: The application checks whether the user's selection corresponds to an available menu option.
+
+choice = input("Choose an option: ")
+
+if choice not in ["1", "2", "3", "4", "5", "6"]:
+    print("⚠️ Invalid choice. Please try again.")
+
+These validation checks prevent incorrect inputs, reduce errors, and ensure that users can manage their tasks correctly.
 
 3. File Processing
 
-The application reads and writes data using files:
+The To-Do List application uses files to store and export task information.
 
-    Input file: menu.txt — Contains the pizza menu, one item per line in the format PizzaName;Size;Price.
-        Example:
+Input file: tasks.txt
 
-         Margherita;Medium;12.50
-         Salami;Large;15.00
-         Funghi;Small;9.00
+The application can use tasks.txt to store existing tasks so that information can be loaded when the application starts.
 
-        The application reads this file at startup to display available pizzas.
+Each task contains information such as:
 
-    Output file: invoice_001.txt (and similar) — Generated when an order is completed. Contains a summary of the order, including items, quantities, prices, discounts, and totals.
-        Example:
+Task ID
 
-         🍕 PIZZA RP INVOICE
-         ---------------------
-         3x Diavola (Large) - CHF 52.50
-         ---------------------
-         Discount: 10% discount (-CHF 5.25)
-         TOTAL: CHF 47.25
+Task title
 
-            The output file serves as a record for both the user and the pizzeria, ensuring accuracy and transparency.
+Description
 
-⚙️ Implementation
-Technology
+Due date
 
-    Python 3.x
-    Environment: GitHub Codespaces
-    No external libraries
+Priority
+
+Category
+
+Completion status
+
+Example:
+
+1;Study Python;Complete Python exercises;2026-12-10;High;School;Pending
+2;Buy groceries;Purchase food;2026-12-05;Medium;Personal;Completed
+3;Finish project;Complete final presentation;2026-12-15;High;School;Pending
+
+The application reads the file to retrieve previously saved tasks.
+
+Output file: exported_tasks.txt
+
+When the user selects the "Export Tasks" option, the application creates a text file containing all tasks and their details.
+
+Example:
+
+========== MY TO-DO LIST ==========
+ 
+Task 1: Study Python
+Description: Complete Python exercises
+Due Date: 2026-12-10
+Priority: High
+Category: School
+Status: Pending
+
+-----------------------------------
+
+Task 2: Buy groceries
+Description: Purchase food
+Due Date: 2026-12-05
+Priority: Medium
+Category: Personal
+Status: Completed
+
+-----------------------------------
+
+Task 3: Finish project
+Description: Complete final presentation
+Due Date: 2026-12-15
+Priority: High
+Category: School
+Status: Pending
+
+===================================
+
+The exported file allows users to keep a separate copy of their task list outside the application.
+
+These file-processing functions help users maintain and access their task information.
+
+⚙️ Implementation Technology
+
+Python 3.x
+Environment: GitHub Codespaces
+No external libraries required.
 
 📂 Repository Structure
 
-PizzaRP/
-├── main.py             # main program logic (console application)
-├── menu.txt            # pizza menu (input data file)
-├── invoice_001.txt     # example of a generated invoice (output file)
-├── docs/               # optional screenshots or project documentation
-└── README.md           # project description and milestones
+The project repository is organized as follows:
 
-How to Run
+ToDoList/
+│
+├── main.py                 # Main program logic and console menu
+├── tasks.txt               # Input file containing saved tasks
+├── exported_tasks.txt      # Example of an exported task list
+│
+├── docs/                   # Optional screenshots and documentation
+│
+└── README.md               # Project description and documentation
 
-    🚧 Adjust if needed.
+Each file has a specific purpose:
 
-    Open the repository in GitHub Codespaces
-    Open the Terminal
-    Run:
+main.py: Contains the main application logic, menu, and task-management functions.
 
-    python3 main.py
+tasks.txt: Stores task information for later use.
+
+exported_tasks.txt: Contains a copy of the tasks exported by the user.
+
+docs/: Stores additional project documentation and screenshots.
+
+README.md: Explains the project, its features, and how to run the application.
 
 Libraries Used
 
-    os: Used for file and path operations, such as checking if the menu file exists and creating new files.
-    glob: Used to find all invoice files matching a pattern (e.g., invoice_*.txt) to determine the next invoice number.
+The application uses Python standard libraries to manage dates and files.
 
-These libraries are part of the Python standard library, so no external installation is required. They were chosen for their simplicity and effectiveness in handling file management tasks in a console application.
+datetime: Used to validate task deadlines and identify delayed tasks by comparing their due dates with the current date.
+
+os: Used for file and path operations, such as checking whether the task file exists.
+
+No external libraries are required. These libraries are included in Python and do not require additional installation.
+
 👥 Team & Contributions
 
-    🚧 Fill in the names of all team members and describe their individual contributions below. Each student should be responsible for at least one part of the project.
+Each team member is responsible for developing specific functionalities of the To-Do List application.
 
 Name 	Contribution
-Student A 	Menu reading (file input) and displaying menu
-Student B 	Order logic and data validation
-Student C 	Invoice generation (file output) and slides
+Orgilmaa Shinebaatar	Adding tasks with deadlines, marking tasks as completed, and editing existing tasks (User Stories 1–3).
+Niman Aldabbas Jara     Deleting tasks, displaying all tasks, and searching for specific tasks (User Stories 4–6).
+Emna Ayari              Viewing delayed tasks, adding task descriptions, and exporting tasks to a text file (User Stories 7–9).
+Razma Nasrullah         Assigning categories, filtering tasks by status, and sorting tasks by priority (User Stories 10–12).
+
 🤝 Contributing
 
-    🚧 This is a template repository for student projects.
-    🚧 Do not change this section in your final submission.
-
-    Use this repository as a starting point by importing it into your own GitHub account.
-    Work only within your own copy — do not push to the original template.
-    Commit regularly to track your progress.
+Each team member contributes to the development and testing of their assigned functionalities to ensure that the application works correctly.
 
 📝 License
 
