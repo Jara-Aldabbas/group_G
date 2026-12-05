@@ -94,6 +94,35 @@ def add_task(tasks):
     print("Task added:", task["name"])
 
 
+
+def complete_task(tasks):
+    task_id = input_integer("Enter the ID of the task to complete: ")
+    found = False
+    for task in tasks:
+        if task["id"] == task_id:
+            task["completed"] = True
+            found = True
+            print("Task", task_id, "marked as completed.")
+    if not found:
+        print("Task not found.")
+
+
+
+def edit_task(tasks):
+    task_id = input_integer("Enter the ID of the task to edit: ")
+    found = False
+    for task in tasks:
+        if task["id"] == task_id:
+            task["name"] = input_string("Enter new title: ")
+            task["priority"] = input_priority(
+                f"Enter new priority ({', '.join(PRIORITIES.keys())}): ", PRIORITIES)
+            found = True
+            print("Task", task_id, "updated.")
+    if not found:
+        print("Task not found.")
+
+
+
 # ---------- User Story 5: view all tasks ----------
 
 def view_tasks(tasks):

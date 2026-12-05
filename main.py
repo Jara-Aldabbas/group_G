@@ -14,6 +14,8 @@ from tasks import (
     view_overdue_tasks,
     add_description,
     export_tasks,
+    complete_task,
+    edit_task,
 )
 from storage import load_tasks, save_tasks
 
@@ -29,7 +31,9 @@ def print_menu():
     print("7. View Delayed Tasks")
     print("8. Add a Description")
     print("9. Export Tasks")
-    print("10. Exit")
+    print("10. Mark Task as Completed")
+    print("11. Edit Task")
+    print("12. Exit")
 
 
 def main():
@@ -61,6 +65,12 @@ def main():
         elif choice == "9":
             export_tasks(tasks)
         elif choice == "10":
+            complete_task(tasks)
+            save_tasks(tasks)
+        elif choice == "11":
+            edit_task(tasks)
+            save_tasks(tasks)
+        elif choice == "12":
             print("Goodbye!")
             break
         else:
@@ -69,3 +79,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+1-
