@@ -1,6 +1,6 @@
 # To-Do List – Console Application
 
-    🚧 This is a template repository for student project in the course Programming Foundations at FHNW, BSc BIT.
+    This is a student project in the course Programming Foundations at FHNW, BSc BIT.
 
 This project is intended to:
 
@@ -9,9 +9,6 @@ This project is intended to:
     Demonstrate the use of console interaction, data validation, and file processing
     Produce clean, well-structured, and documented code
     Prepare students for teamwork and documentation in later modules
-    Use this repository as a starting point by importing it into your own GitHub account.
-    Work only within your own copy — do not push to the original template.
-    Commit regularly to track your progress.
 
 Problem
 
@@ -36,7 +33,6 @@ User (Student)
 The user is a student who wants to organize daily tasks.
 
 The user can add, view, edit, complete, and delete tasks.
-Role 	Description
 
 ### Orgilmaa Shinebaatar
 
@@ -156,7 +152,7 @@ Role 	Description
 
 * **Given** a task list with no delayed tasks,
 * **When** the user selects "View Delayed Tasks",
-* **Then** the system displays the message "No delayed tasks found."
+* **Then** the system displays the message "No overdue tasks!"
 
 ### User Story 8 : Set a task description
 **As a** user,
@@ -256,6 +252,30 @@ The application should allow users to:
 
 The application should be simple and easy to use.
 
+1. Interactive App (Console Input)
+
+The application runs in the console and interacts with the user through a main menu. All menu handling is implemented in main.py.
+
+When the program starts, the saved tasks are loaded from tasks.txt and the main menu is displayed:
+
+=== TO-DO LIST ===
+1. Add Task
+2. View Tasks
+3. Delete Task
+4. Search Task
+5. Filter Tasks by Status
+6. Sort Tasks by Priority
+7. View Delayed Tasks
+8. Add a Description
+9. Export Tasks
+10. Mark Task as Completed
+11. Edit Task
+12. Exit
+
+The user types the number of an option and presses Enter. The application then asks for the information it needs (for example the task name, due date, priority or category, or the ID of a task) and shows the result directly in the console, such as a confirmation message or the list of tasks.
+
+After each action, the menu is displayed again, so the user can perform several actions one after another. Changes (adding, deleting, completing, editing or describing a task) are saved to tasks.txt immediately. The program ends when the user selects "12. Exit".
+
 2. Data Validation
 
 The application validates user input to ensure that tasks are entered and managed correctly. All input validation functions are implemented in the user_input.py module.
@@ -294,58 +314,58 @@ Task ID
 
 Task title
 
-Description
-
 Due date
 
 Priority
 
+Completion status (True / False)
+
 Category
 
-Completion status
+Description
 
 Example:
 
-1;Study Python;Complete Python exercises;2026-12-10;High;School;Pending
-2;Buy groceries;Purchase food;2026-12-05;Medium;Personal;Completed
-3;Finish project;Complete final presentation;2026-12-15;High;School;Pending
+1;Study Python;2026-12-10;High;False;School;Complete Python exercises
+2;Buy groceries;2026-12-05;Medium;True;Personal;Purchase food
+3;Finish project;2026-12-15;High;False;School;Complete final presentation
 
 The application reads the file to retrieve previously saved tasks.
 
-Output file: exported_tasks.txt
+Output file: tasks_export.txt
 
 When the user selects the "Export Tasks" option, the application creates a text file containing all tasks and their details.
 
 Example:
 
-========== MY TO-DO LIST ==========
- 
-Task 1: Study Python
+--- TASK LIST ---
+
+Task ID: 1
+Task: Study Python
 Description: Complete Python exercises
-Due Date: 2026-12-10
+Due date: 2026-12-10
 Priority: High
 Category: School
-Status: Pending
+Status: Not completed
+----------------------
 
------------------------------------
-
-Task 2: Buy groceries
+Task ID: 2
+Task: Buy groceries
 Description: Purchase food
-Due Date: 2026-12-05
+Due date: 2026-12-05
 Priority: Medium
 Category: Personal
 Status: Completed
+----------------------
 
------------------------------------
-
-Task 3: Finish project
+Task ID: 3
+Task: Finish project
 Description: Complete final presentation
-Due Date: 2026-12-15
+Due date: 2026-12-15
 Priority: High
 Category: School
-Status: Pending
-
-===================================
+Status: Not completed
+----------------------
 
 The exported file allows users to keep a separate copy of their task list outside the application.
 
@@ -371,8 +391,6 @@ ToDoList/
 ├── tasks.txt
 ├── tasks_export.txt
 │
-├── docs/
-│
 └── README.md
 
 The responsibilities are:
@@ -386,13 +404,11 @@ tasks_export.txt	Exported task report
 
 Libraries Used
 
-The application uses Python standard libraries to manage dates and files.
+The application uses the Python standard library to manage dates.
 
 datetime: Used to validate task deadlines and identify delayed tasks by comparing their due dates with the current date.
 
-os: Used for file and path operations, such as checking whether the task file exists.
-
-No external libraries are required. These libraries are included in Python and do not require additional installation.
+No external libraries are required. This library is included in Python and does not require additional installation.
 
 👥 Team & Contributions
 
