@@ -3,6 +3,7 @@
 #   id, name, description, completed, due_date, priority, category
 # No global variables are changed here: the list of tasks is always passed in as a parameter.
 
+from datetime import date
 from user_input import (
     input_string,
     input_integer,
@@ -47,7 +48,8 @@ def user_input_task(tasks):
     name = input_string("Task name: ")
     description = input("Description (optional): ").strip()
     due_date = input_date("Due date (YYYY-MM-DD, press Enter to skip): ")
-    priority = input_priority(f"Priority ({', '.join(PRIORITIES.keys())}): ", PRIORITIES)
+    priority = input_priority(
+        f"Priority ({', '.join(PRIORITIES.keys())}): ", PRIORITIES)
     category = input_category("Enter your choice: ", CATEGORIES)
     return create_task(name, description, False, due_date, priority, category, next_task_id(tasks))
 
@@ -79,7 +81,8 @@ def print_task(task):
 
     print(f"{task['id']}. {checkbox} {task['name']} - {status}")
     print(f"   description: {description}")
-    print(f"   due date: {due_date} | priority: {task['priority']} | category: {task['category']}")
+    print(
+        f"   due date: {due_date} | priority: {task['priority']} | category: {task['category']}")
 
 
 def print_tasks(tasks):
@@ -94,7 +97,6 @@ def add_task(tasks):
     print("Task added:", task["name"])
 
 
-
 def complete_task(tasks):
     task_id = input_integer("Enter the ID of the task to complete: ")
     found = False
@@ -105,7 +107,6 @@ def complete_task(tasks):
             print("Task", task_id, "marked as completed.")
     if not found:
         print("Task not found.")
-
 
 
 def edit_task(tasks):
@@ -120,7 +121,6 @@ def edit_task(tasks):
             print("Task", task_id, "updated.")
     if not found:
         print("Task not found.")
-
 
 
 # ---------- User Story 5: view all tasks ----------
@@ -163,8 +163,9 @@ def search_task(tasks):
     else:
         print("Task found:")
         print_tasks(matches)
-        
+
 # ---------- User Story 10: Track tasks by category ----------
+
 
 def track_tasks(tasks):
     category = input_category("Choose a category: ", CATEGORIES)
@@ -181,6 +182,7 @@ def track_tasks(tasks):
         print_tasks(category_tasks)
 # ---------- User Story 11: Filter tasks by status ----------
 
+
 def filter_tasks(tasks):
     status = input_status()
     filtered_tasks = []
@@ -193,7 +195,7 @@ def filter_tasks(tasks):
         print("No matching tasks found.")
     else:
         print("Filtered tasks:")
-        print_tasks(filtered_tasks) 
+        print_tasks(filtered_tasks)
 
 
 # ---------- User Story 12: Sort tasks by priority ----------
@@ -208,12 +210,11 @@ def sort_tasks_by_priority(tasks):
     else:
         sorted_tasks = sorted(tasks, key=by_priority)
         print("Tasks sorted by priority:")
-        print_tasks(sorted_tasks)       
+        print_tasks(sorted_tasks)
 
 
 # ---------- User Story 7: View overdue tasks ----------
 
-from datetime import date
 
 def view_overdue_tasks(tasks):
     today = date.today()
@@ -239,8 +240,6 @@ def view_overdue_tasks(tasks):
 
     if not found:
         print("No overdue tasks!")
-
-
 
 
 # ---------- User Story 8: Add a description ----------
@@ -284,7 +283,7 @@ def export_tasks(tasks):
             file.write("Task ID: " + str(task["id"]) + "\n")
             file.write("Task: " + task["name"] + "\n")
             file.write("Description: " + task["description"] + "\n")
-            
+
             if task["due_date"] is None:
                 file.write("Due date: No due date\n")
             else:
@@ -302,6 +301,3 @@ def export_tasks(tasks):
 
     print("Tasks exported successfully!")
     print("File created: tasks_export.txt")
-
-
-

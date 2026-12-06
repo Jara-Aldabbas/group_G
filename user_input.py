@@ -58,7 +58,7 @@ def input_category(prompt, categories):
             return categories[choice]
         print("Invalid category. Try again.")
 
-        
+
 def input_status():
     while True:
         print("1. Pending")
