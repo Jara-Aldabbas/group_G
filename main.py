@@ -16,6 +16,7 @@ from tasks import (
     export_tasks,
     complete_task,
     edit_task,
+    track_tasks,
 )
 from storage import load_tasks, save_tasks
 
@@ -33,7 +34,8 @@ def print_menu():
     print("9. Export Tasks")
     print("10. Mark Task as Completed")
     print("11. Edit Task")
-    print("12. Exit")
+    print("12. Track Tasks by Category")
+    print("13. Exit")
 
 
 def main():
@@ -71,6 +73,8 @@ def main():
             edit_task(tasks)
             save_tasks(tasks)
         elif choice == "12":
+            track_tasks(tasks)
+        elif choice == "13":
             print("Goodbye!")
             break
         else:

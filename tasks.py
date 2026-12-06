@@ -163,7 +163,22 @@ def search_task(tasks):
     else:
         print("Task found:")
         print_tasks(matches)
+        
+# ---------- User Story 10: Track tasks by category ----------
 
+def track_tasks(tasks):
+    category = input_category("Choose a category: ", CATEGORIES)
+    category_tasks = []
+
+    for task in tasks:
+        if task["category"] == category:
+            category_tasks.append(task)
+
+    if len(category_tasks) == 0:
+        print("No tasks found in this category.")
+    else:
+        print(f"Tasks in {category}:")
+        print_tasks(category_tasks)
 # ---------- User Story 11: Filter tasks by status ----------
 
 def filter_tasks(tasks):

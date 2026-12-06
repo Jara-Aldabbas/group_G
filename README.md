@@ -219,7 +219,9 @@ Add a Task – Create a new task with a title, description, deadline, priority, 
 
 View All Tasks – Display all existing tasks, including their deadlines and completion status.
 
-Edit a Task – Modify the title, description, priority, or other details of an existing task.
+Edit a Task – Modify the title and priority of an existing task.
+
+Add a Description – Add or update the description of an existing task.
 
 Mark a Task as Completed – Change the status of a task from Pending to Completed.
 
@@ -234,6 +236,8 @@ Filter Tasks by Status – Display only pending or completed tasks.
 Sort Tasks by Priority – Organize tasks from High to Low priority.
 
 Assign Categories – Organize tasks into categories such as School, Work, or Personal.
+
+Track Tasks by Category – Display tasks belonging to a selected category, such as School, Work, or Personal.
 
 Export Tasks – Save the task list into a text file.
 
@@ -270,11 +274,12 @@ When the program starts, the saved tasks are loaded from tasks.txt and the main 
 9. Export Tasks
 10. Mark Task as Completed
 11. Edit Task
-12. Exit
+12. Track Tasks by Category
+13. Exit
 
 The user types the number of an option and presses Enter. The application then asks for the information it needs (for example the task name, due date, priority or category, or the ID of a task) and shows the result directly in the console, such as a confirmation message or the list of tasks.
 
-After each action, the menu is displayed again, so the user can perform several actions one after another. Changes (adding, deleting, completing, editing or describing a task) are saved to tasks.txt immediately. The program ends when the user selects "12. Exit".
+After each action, the menu is displayed again, so the user can perform several actions one after another. Changes (adding, deleting, completing, editing or describing a task) are saved to tasks.txt immediately. The program ends when the user selects "13. Exit".
 
 2. Data Validation
 
@@ -413,7 +418,7 @@ Name 	Contribution
 Orgilmaa Shinebaatar	Adding tasks with deadlines, marking tasks as completed, and editing existing tasks (User Stories 1–3).
 Niman Aldabbas Jara     Deleting tasks, displaying all tasks, and searching for specific tasks (User Stories 4–6).
 Emna Ayari              Viewing delayed tasks, adding task descriptions, and exporting tasks to a text file (User Stories 7–9).
-Razma Nasrullah         Assigning categories, filtering tasks by status, and sorting tasks by priority (User Stories 10–12).
+Razma Nasrullah         Assigning categories, tracking tasks by category, filtering tasks by status, and sorting tasks by priority (User Stories 10–12).
 
 🤝 Contributing
 
