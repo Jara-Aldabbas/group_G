@@ -388,9 +388,6 @@ ToDoList/
 ├── user_input.py
 ├── storage.py
 │
-├── tasks.txt
-├── tasks_export.txt
-│
 └── README.md
 
 The responsibilities are:
@@ -399,8 +396,6 @@ main.py	Main menu and program execution
 tasks.py	Task creation and management
 user_input.py	Input handling and validation
 storage.py	Loading and saving task information
-tasks.txt	Persistent task storage
-tasks_export.txt	Exported task report
 
 Libraries Used
 
